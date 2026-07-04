@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="background"></div>
+  <div id="overlay"></div>
+  <a id="bg-credit" href="#" target="_blank" rel="noopener" hidden></a>
+
+  <div id="weather" class="widget" hidden>
+    <button id="weather-display" title="Click to refresh weather"></button>
+  </div>
+
+  <div id="links" class="widget" hidden></div>
+
+  <main id="center">
+    <div id="clock" class="widget" hidden>
+      <div id="clock-time"></div>
+      <div id="clock-date"></div>
+    </div>
+    <div id="greeting" class="widget" hidden></div>
+    <form id="search" class="widget" hidden>
+      <input id="search-input" type="text" placeholder="Search..." autocomplete="off">
+    </form>
+  </main>
+
+  <div id="quote" class="widget" hidden>
+    <blockquote id="quote-text"></blockquote>
+    <div id="quote-author"></div>
+    <button id="quote-next" title="New quote">&#x21bb;</button>
+  </div>
+
+  <button id="settings-toggle" title="Settings">&#9881;</button>
+
+  <aside id="settings-panel">
+    <div class="panel-header">
+      <h1>Daybreak</h1>
+      <button id="settings-close" title="Close">&times;</button>
+    </div>
+
+    <details open>
+      <summary>General</summary>
+      <label class="field">Your name
+        <input type="text" id="set-name" placeholder="e.g. Sanjoy">
+      </label>
+      <div class="field checks">
+        <label><input type="checkbox" id="set-w-clock"> Clock</label>
+        <label><input type="checkbox" id="set-w-greeting"> Greeting</label>
+        <label><input type="checkbox" id="set-w-search"> Search bar</label>
+        <label><input type="checkbox" id="set-w-weather"> Weather</label>
+        <label><input type="checkbox" id="set-w-quote"> Quote</label>
+        <label><input type="checkbox" id="set-w-links"> Quick links</label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Clock</summary>
+      <div class="field checks">
+        <label><input type="checkbox" id="set-clock-24h"> 24-hour format</label>
+        <label><input type="checkbox" id="set-clock-seconds"> Show seconds</label>
+        <label><input type="checkbox" id="set-clock-date"> Show date</label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Background</summary>
+      <label class="field">Source
+        <select id="set-bg-mode">
+          <option value="uploads">My images</option>
+          <option value="unsplash">Unsplash</option>
+          <option value="gradient">Gradients</option>
+        </select>
+      </label>
+      <div id="bg-uploads-opts" hidden>
+        <label class="field">Add images
+          <input type="file" id="set-bg-files" accept="image/*" multiple>
+        </label>
+        <div id="bg-thumbs"></div>
+        <p class="hint">Images are stored in your browser and rotate randomly on each new tab.</p>
+      </div>
+      <div id="bg-unsplash-opts" hidden>
+        <label class="field">Unsplash Access Key
+          <input type="password" id="set-unsplash-key" placeholder="Paste your Access Key">
+        </label>
+        <label class="field">Topic / search query
+          <input type="text" id="set-unsplash-query" placeholder="e.g. nature, minimal, mountains">
+        </label>
+        <p class="hint">Free key: unsplash.com/developers &rarr; New Application &rarr; copy the Access Key.</p>
+      </div>
+      <label class="field">Darken background <span id="set-overlay-val"></span>
+        <input type="range" id="set-overlay" min="0" max="70" step="5">
+      </label>
+    </details>
+
+    <details>
+      <summary>Weather</summary>
+      <label class="field">City
+        <input type="text" id="set-weather-city" placeholder="Leave blank to auto-detect">
+      </label>
+      <label class="field">Units
+        <select id="set-weather-units">
+          <option value="C">&deg;C</option>
+          <option value="F">&deg;F</option>
+        </select>
+      </label>
+    </details>
+
+    <details>
+      <summary>Quotes</summary>
+      <label class="field">Source
+        <select id="set-quote-source">
+          <option value="api">Built-in APIs (online)</option>
+          <option value="personal">My quote list</option>
+          <option value="bundled">Offline collection</option>
+        </select>
+      </label>
+      <label class="field"><input type="checkbox" id="set-quote-daily"> One quote per day</label>
+      <div id="quote-personal-opts" hidden>
+        <label class="field">My quotes (one per line, format: <em>quote | author</em>)
+          <textarea id="set-quote-personal" rows="8" placeholder="The best way out is always through. | Robert Frost&#10;Well begun is half done. | Aristotle"></textarea>
+        </label>
+        <p class="hint" id="quote-personal-count"></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Quick links</summary>
+      <div id="links-editor"></div>
+      <button id="links-add" class="btn">+ Add link</button>
+    </details>
+
+    <details>
+      <summary>Search</summary>
+      <label class="field">Engine
+        <select id="set-search-engine">
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+        </select>
+      </label>
+    </details>
+
+    <details>
+      <summary>Backup</summary>
+      <div class="field row">
+        <button id="settings-export" class="btn">Export settings</button>
+        <label class="btn file-btn">Import settings<input type="file" id="settings-import" accept=".json" hidden></label>
+      </div>
+      <button id="settings-reset" class="btn danger">Reset everything</button>
+    </details>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
